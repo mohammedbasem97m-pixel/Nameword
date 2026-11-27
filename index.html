@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أرشيف نشاطات المنظمات - قضاء الفلوجة</title>
+<style>
+:root{--bg:#f3f6fb;--ink:#17233b;--muted:#66758b;--primary:#2457a7;--line:#dce4ef;--card:#fff;--accent:#eaf1ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#17396f,#2864b9);color:white;padding:24px 16px}
+header h1{margin:0 0 8px;font-size:24px}header p{margin:0;color:#e0eaff}
+main{max-width:1100px;margin:auto;padding:16px}
+.toolbar,.panel,.org-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 4px 14px #17396f0b}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,.btn{border:0;border-radius:10px;background:var(--primary);color:white;padding:10px 14px;font:inherit;cursor:pointer}
+button.secondary{background:#e9eef7;color:#233957}button.danger{background:#b33b47}button.green{background:#16835b}
+input,textarea,select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);width:100%}
+input[type=file]{padding:8px}textarea{min-height:100px;resize:vertical}
+.toolbar input{flex:1;min-width:180px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:var(--accent);padding:10px 14px;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.org-card{margin:0}.org-card h3{margin:0 0 10px;font-size:18px}.org-card .small{color:var(--muted);font-size:13px;margin-bottom:10px}
+.card-actions{display:flex;flex-wrap:wrap;gap:7px}
+.org-detail{margin-top:12px}.activity{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fbfcff}
+.activity h4{margin:0 0 6px}.activity img{max-width:100%;max-height:360px;object-fit:contain;display:block;border-radius:9px;margin:8px auto}
+.activity ul{margin:6px 0;padding-right:22px}.activity .raw{white-space:pre-wrap;background:#f3f5f8;border-radius:8px;padding:8px;font-size:13px;color:#526174}
+.hidden{display:none!important}.modal{position:fixed;inset:0;background:#0b193b99;display:flex;align-items:flex-start;justify-content:center;padding:14px;overflow:auto;z-index:5}.modalbox{background:white;border-radius:16px;max-width:760px;width:100%;padding:16px;margin:auto}.modalbox h2{margin-top:0}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.hint{font-size:13px;color:var(--muted);line-height:1.7}.notice{padding:10px;background:#fff5dd;border-radius:10px;color:#765514}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media print{
+  html,body{background:#fff!important;color:#111!important;margin:0!important;padding:0!important}
+  body *{visibility:hidden!important}
+  #printArea,#printArea *{visibility:visible!important}
+  main{display:block!important;visibility:visible!important}
+  #printArea{display:block!important;visibility:visible!important;position:static!important;width:100%!important;background:#fff!important}
+  header,main>*:not(#printArea),#orgList,.toolbar,.panel,.org-card,.card-actions,footer{display:none!important}
+  .print-org{display:block!important;break-before:page!important;page-break-before:always!important;padding:0!important;margin:0!important;min-height:0!important;background:white!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+  .print-org:first-child{break-before:auto!important;page-break-before:auto!important}
+  .print-org{font-family:Tahoma,Arial,sans-serif!important;font-size:14pt!important;color:#111!important}
+  .print-letterhead{text-align:center!important;line-height:1.8!important;font-size:15pt!important;font-weight:bold!important;margin:0 0 12mm!important;padding:0 0 5mm!important;border-bottom:2px solid #222!important}
+  .print-date{text-align:left!important;font-size:11pt!important;margin:0 0 8mm!important}
+  .print-org h1{font-family:Tahoma,Arial,sans-serif;font-size:18pt;font-weight:bold;text-align:right;margin:0 0 10mm!important;padding:0 0 4mm!important;border:0!important;border-bottom:1px solid #777!important;background:none!important}
+  .print-notes{font-size:14pt;line-height:2.15;text-align:justify;white-space:pre-wrap;background:none!important;border:0!important;padding:0!important;margin:0!important}
+  .print-notes p{margin:0 0 4mm!important;padding:0!important;border:0!important;break-inside:avoid;page-break-inside:avoid;text-align:justify!important}
+  @page{size:A4;margin:20mm 22mm}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>أرشيف نشاطات المنظمات – قضاء الفلوجة</h1>
+<p>إدارة المنظمات والنشاطات والصور والتقارير مع ملخصات قابلة للتعديل والطباعة</p>
+</header>
+<main>
+<section class="toolbar no-print">
+<input id="search" placeholder="🔎 ابحث باسم المنظمة..." oninput="render()">
+<button onclick="addOrg()">＋ إضافة منظمة</button>
+<button class="danger" onclick="deleteAll()">🗑️ حذف جميع المنظمات</button>
+<button class="secondary" onclick="printAll()">🖨️ طباعة جميع المنظمات</button>
+<button class="secondary" onclick="importCSV()">📥 استيراد أسماء CSV</button>
+<button class="secondary" onclick="backup()">💾 نسخة احتياطية</button>
+<button class="secondary" onclick="restore()">📤 استعادة نسخة</button>
+</section>
+<section class="panel no-print">
+<div class="stats">
+<div class="stat">عدد المنظمات: <b id="orgCount">0</b></div>
+<div class="stat">عدد النشاطات: <b id="activityCount">0</b></div>
+<div class="stat">الحفظ: تلقائي على هذا الجهاز</div>
+</div>
+<div class="hint">ملاحظة: البيانات محفوظة في المتصفح/الجهاز الحالي. عند مسح بيانات المتصفح قد تفقدها؛ استخدم النسخة الاحتياطية بشكل دوري.</div>
+</section>
+<div id="orgList" class="grid"></div>
+<div id="printArea" class="hidden"></div>
+</main>
+<footer>أرشيف نشاطات المنظمات – قضاء الفلوجة</footer>
+
+<div id="modal" class="modal hidden"><div class="modalbox">
+<h2 id="modalTitle">إضافة منظمة</h2>
+<label>اسم المنظمة</label><input id="orgName" placeholder="اكتب اسم المنظمة">
+<div class="row" style="margin-top:12px"><button onclick="saveOrg()">حفظ</button><button class="secondary" onclick="closeModal()">إلغاء</button></div>
+</div></div>
+
+<div id="activityModal" class="modal hidden"><div class="modalbox">
+<h2 id="activityTitle">أهم نشاطات المنظمة</h2>
+<p class="hint">هذه ورقة بيضاء للكتابة مباشرة. اكتب أهم النشاطات والإنجازات، وكل سطر سيظهر كنقطة عند العرض والطباعة.</p>
+<textarea id="summary" style="min-height:300px;background:#fff;border:1px solid #d8dce4;border-radius:8px;padding:16px;line-height:2" placeholder="اكتب أهم نشاطات المنظمة هنا..."></textarea>
+<div class="row" style="margin-top:12px"><button onclick="saveActivity()">💾 حفظ</button><button class="secondary" onclick="closeActivity()">إلغاء</button></div>
+</div></div>
+<input id="hiddenFile" type="file" accept=".json" class="hidden" onchange="restoreFile(event)">
+<input id="csvFile" type="file" accept=".csv,.txt" class="hidden" onchange="readCSV(event)">
+<script>
+const DB_NAME='fallujah_org_archive', DB_VERSION=1;
+let db, organizations=[], editingOrg=null, activityOrg=null, editingActivity=null, pendingImage=null;
+const request=indexedDB.open(DB_NAME,DB_VERSION);
+request.onupgradeneeded=e=>{let d=e.target.result;if(!d.objectStoreNames.contains('data'))d.createObjectStore('data',{keyPath:'id'});};
+request.onsuccess=async e=>{db=e.target.result;organizations=await loadData();render();};
+request.onerror=()=>{alert('تعذر فتح التخزين المحلي. جرّب متصفحاً آخر.');};
+function loadData(){return new Promise(resolve=>{let t=db.transaction('data','readonly').objectStore('data').get('organizations');t.onsuccess=()=>resolve(t.result?.value||[]);t.onerror=()=>resolve([]);});}
+function saveData(){return new Promise(resolve=>{let t=db.transaction('data','readwrite');t.objectStore('data').put({id:'organizations',value:organizations});t.oncomplete=()=>resolve(true);t.onerror=()=>resolve(false);});}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){let q=(document.getElementById('search').value||'').trim().toLowerCase();let list=organizations.filter(o=>!q||o.name.toLowerCase().includes(q)||(!o.name&&String(o.number).includes(q)));
+document.getElementById('orgCount').textContent=organizations.filter(o=>o.name.trim()).length;
+document.getElementById('activityCount').textContent=organizations.reduce((n,o)=>n+o.activities.length,0);
+document.getElementById('orgList').innerHTML=list.length?list.map(o=>`<div class="org-card"><h3>${esc(o.name||('منظمة رقم '+o.number))}</h3><div class="small">${o.activities.length&&o.activities[0].summary.trim()?'تم تدوين النشاطات':'لا توجد ملاحظات'}</div><div class="card-actions"><button onclick="editOrg('${o.id}')">✏️ تعديل الاسم</button><button class="green" onclick="openActivity('${o.id}')">✏️ كتابة أهم النشاطات</button><button class="secondary" onclick="printOne('${o.id}')">🖨️ طباعة</button><button class="secondary" onclick="viewOrg('${o.id}')">عرض الورقة</button><button class="danger" onclick="deleteOrg('${o.id}')">حذف</button></div><div id="detail-${o.id}" class="org-detail hidden"></div></div>`).join('') : (q?'<div class="panel">لا توجد نتائج مطابقة للبحث.</div>':'<div class="panel empty-state"><h2>المساحة فارغة</h2><p>أضف المنظمة التي تريدها، وستظهر هنا مع نشاطاتها وتفاصيلها.</p><button onclick="addOrg()">＋ إضافة منظمة</button></div>');}
+function addOrg(){editingOrg=null;document.getElementById('modalTitle').textContent='إضافة منظمة جديدة';document.getElementById('orgName').value='';document.getElementById('modal').classList.remove('hidden');}
+function editOrg(id){editingOrg=id;let o=organizations.find(x=>x.id===id);document.getElementById('modalTitle').textContent='تعديل اسم المنظمة';document.getElementById('orgName').value=o.name;document.getElementById('modal').classList.remove('hidden');}
+function saveOrg(){let name=document.getElementById('orgName').value.trim();if(!name){alert('اكتب اسم المنظمة أولاً');return;}if(editingOrg){organizations.find(x=>x.id===editingOrg).name=name;}else organizations.push({id:crypto.randomUUID(),name,number:organizations.length+1,activities:[]});saveData().then(render);closeModal();}
+function closeModal(){document.getElementById('modal').classList.add('hidden');}
+function deleteOrg(id){if(confirm('هل تريد حذف المنظمة وجميع نشاطاتها؟')){organizations=organizations.filter(o=>o.id!==id);saveData().then(render);}}
+function deleteAll(){if(!organizations.length){alert('لا توجد منظمات لحذفها.');return;}if(confirm('تحذير: سيتم حذف جميع المنظمات وجميع نشاطاتها وصورها نهائياً من هذا الجهاز. هل أنت متأكد؟')){if(confirm('تأكيد أخير: حذف الكل؟ يُنصح بعمل نسخة احتياطية أولاً.')){organizations=[];saveData().then(()=>{render();alert('تم حذف جميع المنظمات. أصبحت المساحة فارغة.');});}}}
+function viewOrg(id){let o=organizations.find(x=>x.id===id),d=document.getElementById('detail-'+id);d.classList.toggle('hidden');if(!d.classList.contains('hidden')){let note=o.activities[0]?.summary||'';d.innerHTML=`<div class="activity" style="background:#fff;min-height:220px;padding:18px"><h4>أهم نشاطات ${esc(o.name)}</h4>${note?`<div style="white-space:pre-wrap;line-height:2">${esc(note)}</div>`:'<p class="hint">الورقة فارغة. اضغط كتابة أهم النشاطات وابدأ الكتابة.</p>'}</div>`;}}
+function activityHTML(a,id){return `<div class="activity"><h4>أهم النشاطات</h4><div style="white-space:pre-wrap;line-height:2">${esc(a.summary||'')}</div><div class="card-actions"><button class="secondary" onclick="editActivity('${id}','${a.id}')">تعديل الورقة</button><button class="secondary" onclick="printActivity('${id}','${a.id}')">طباعة الورقة</button><button class="danger" onclick="deleteActivity('${id}','${a.id}')">مسح المحتوى</button></div></div>`;}
+function openActivity(id,actId=null){activityOrg=id;editingActivity=actId||organizations.find(o=>o.id===id).activities[0]?.id||null;let a=editingActivity?organizations.find(o=>o.id===id).activities.find(x=>x.id===editingActivity):null;document.getElementById('activityTitle').textContent='أهم نشاطات المنظمة';document.getElementById('summary').value=a?.summary||'';document.getElementById('activityModal').classList.remove('hidden');}
+function editActivity(id,a){openActivity(id,a);}
+function closeActivity(){document.getElementById('activityModal').classList.add('hidden');}
+function saveActivity(){let org=organizations.find(o=>o.id===activityOrg);let text=document.getElementById('summary').value.trim();if(org.activities.length){org.activities[0].summary=text;org.activities[0].title='أهم النشاطات';org.activities[0].date='';org.activities[0].image='';org.activities=org.activities.slice(0,1);}else if(text){org.activities=[{id:crypto.randomUUID(),title:'أهم النشاطات',date:'',image:'',summary:text}];}else{org.activities=[];}saveData().then(()=>{render();});closeActivity();}
+function deleteActivity(id,aId){if(confirm('مسح الكتابة من ورقة المنظمة؟')){let o=organizations.find(x=>x.id===id);o.activities=[];saveData().then(()=>{render();viewOrg(id);});}}
+function printOne(id){printOrganizations([organizations.find(o=>o.id===id)]);}
+function printAll(){printOrganizations(organizations);}
+function printActivity(orgId,actId){let o=organizations.find(x=>x.id===orgId),a=o.activities.find(x=>x.id===actId);printOrganizations([{...o,activities:[a]}]);}
+function printOrganizations(list){
+  let area=document.getElementById('printArea');
+  // طباعة المنظمات التي لديها نشاطات مكتوبة فقط.
+  list=list.filter(o=>o && (o.activities||[]).some(a=>String(a.summary||'').trim()));
+  area.innerHTML=list.map(o=>{
+    let notes=o.activities?.[0]?.summary||'';
+    return `<section class="print-org">
+      <div class="print-letterhead">جمهورية العراق<br>محافظة الأنبار<br>قائمقامية قضاء الفلوجة – شعبة المنظمات</div>
+      <div class="print-date">التاريخ: ${new Date().toLocaleDateString('ar-IQ')}</div>
+      <h1>${esc(o.name||'منظمة بدون اسم')}</h1>
+      <div class="print-notes">${notes.split(/\r?\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x.replace(/^[-•*]\s*/,''))}</p>`).join('')}</div>
+    </section>`;
+  }).join('');
+  if(!list.length){alert('لا توجد نشاطات مكتوبة للطباعة.');return;}
+  area.classList.remove('hidden');
+  area.style.display='block';
+  window.print();
+  setTimeout(()=>{area.classList.add('hidden');area.style.display='';},1500);
+}
+function backup(){let blob=new Blob([JSON.stringify(organizations,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='archive-fallujah-backup.json';a.click();URL.revokeObjectURL(a.href);}
+function restore(){document.getElementById('hiddenFile').click();}
+function restoreFile(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=async()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw Error();if(confirm('استبدال البيانات الحالية بالنسخة المختارة؟')){organizations=data;await saveData();render();alert('تمت الاستعادة');}}catch{alert('ملف النسخة الاحتياطية غير صحيح.')}e.target.value='';};r.readAsText(f);}
+function importCSV(){document.getElementById('csvFile').click();}
+function readCSV(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=async()=>{let names=r.result.split(/\r?\n/).map(x=>x.trim().replace(/^"|"$/g,'')).filter(Boolean);if(names.length&&confirm('استيراد '+names.length+' اسم وإضافتها للمنظمات؟')){let empty=organizations.filter(o=>!o.name.trim());names.forEach((name,i)=>{if(empty[i])empty[i].name=name;else organizations.push({id:crypto.randomUUID(),name,number:organizations.length+1,activities:[]});});await saveData();render();}e.target.value='';};r.readAsText(f,'UTF-8');}
+</script>
+</body>
+</html>
